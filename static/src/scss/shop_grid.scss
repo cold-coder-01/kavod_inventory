@@ -1,0 +1,181 @@
+#products_grid {
+    .oe_product,
+    .oe_product_cart,
+    .kv-shop-card {
+        box-sizing: border-box;
+    }
+
+    .oe_product {
+        overflow: hidden;
+    }
+
+    .kv-shop-card {
+        background: #fff;
+        border: 1px solid rgba(209, 164, 123, 0.28);
+        border-radius: 8px;
+        overflow: hidden;
+        padding: 15px;
+        transition: box-shadow 0.3s ease, transform 0.3s ease;
+    }
+
+    .kv-shop-card .oe_product_cart {
+        overflow: hidden;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .kv-shop-card .oe_product_image,
+    .kv-shop-card .oe_product_image_container {
+        background: #fff;
+        max-height: 260px;
+        overflow: hidden;
+        flex: 0 0 auto;
+    }
+
+    .kv-shop-card .oe_product_image_link {
+        min-height: 240px;
+        max-height: 260px;
+    }
+
+    .kv-shop-card .oe_product_image_img_wrapper,
+    .kv-shop-card .oe_product_image_img_wrapper img,
+    .kv-shop-card .oe_product_image_img_wrapper picture,
+    .kv-shop-card .oe_product_image_img_wrapper video,
+    .kv-shop-card .oe_product_image_container img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    .kv-shop-card .o_wsale_product_information {
+        padding: 15px 0 0;
+        gap: 0.75rem;
+        min-width: 0;
+    }
+
+    .kv-shop-card .o_wsale_product_information_text {
+        min-height: 0;
+        min-width: 0;
+    }
+
+    .kv-shop-card .o_wsale_products_item_title {
+        overflow-wrap: anywhere;
+    }
+
+    .kv-shop-card-description {
+        line-height: 1.5;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .kv-shop-card .o_wsale_product_sub {
+        align-items: center;
+        min-width: 0;
+    }
+
+    .kv-shop-card .o_wsale_product_btn {
+        position: static;
+        flex: 0 0 auto;
+        width: 100%;
+    }
+
+    .kv-reserve-btn {
+        display: inline-block;
+        background: #000;
+        color: #fff;
+        border: 1px solid #d1a47b;
+        border-radius: 999px;
+        font-weight: 600;
+        padding: 0.625rem 1rem;
+        text-align: center;
+        text-decoration: none;
+        transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .kv-shop-card .o_wsale_product_btn .kv-reserve-btn {
+        width: 100%;
+    }
+
+    .kv-reserve-btn:hover,
+    .kv-reserve-btn:focus {
+        background: #ffc107;
+        color: #000;
+        border-color: #d1a47b;
+    }
+
+    .kv-unpublished-badge-wrap {
+        display: flex;
+        align-items: flex-start;
+    }
+
+    .kv-unpublished-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.25rem 0.6rem;
+        border-radius: 999px;
+        background: #fff3cd;
+        border: 1px solid #ffc107;
+        color: #7a4d00;
+        font-size: 0.75rem;
+        font-weight: 700;
+        line-height: 1.2;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+}
+
+#products_grid.o_wsale_layout_list {
+    .kv-shop-card {
+        padding: 15px;
+    }
+
+    .kv-shop-card .oe_product_cart {
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .kv-shop-card .oe_product_image,
+    .kv-shop-card .oe_product_image_container {
+        width: 140px;
+        max-width: 140px;
+        max-height: 140px;
+        flex: 0 0 140px;
+    }
+
+    .kv-shop-card .oe_product_image_link {
+        min-height: 140px;
+        max-height: 140px;
+    }
+
+    .kv-shop-card .o_wsale_product_information {
+        padding-top: 0;
+    }
+
+    .kv-shop-card .o_wsale_product_sub {
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+    }
+
+    .kv-shop-card .o_wsale_product_btn {
+        width: auto;
+        order: 1;
+    }
+
+    .kv-shop-card .o_wsale_product_btn .kv-reserve-btn {
+        display: inline-block;
+        width: auto;
+        position: static;
+        max-width: 100%;
+        white-space: nowrap;
+    }
+
+    .kv-shop-card .product_price {
+        order: 2;
+        margin-left: auto;
+        text-align: right;
+    }
+}

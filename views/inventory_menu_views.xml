@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_product_template_inventory_inherit" model="ir.ui.view">
+        <field name="name">product.template.inventory.inherit.kavod</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="stock.view_template_property_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_increment_damage" 
+                        type="object" 
+                        class="oe_stat_button" 
+                        icon="fa-warning"
+                        invisible="not is_book">
+                    <div class="o_stat_info">
+                        <field name="damage_count" class="o_stat_value"/>
+                        <span class="o_stat_text">Damaged</span>
+                    </div>
+                </button>
+            </xpath>
+
+            <xpath expr="//group[@name='group_lots_and_weight']" position="before">
+                <group string="Kavod Bookstore Quality Control">
+                    <field name="book_edition"/>
+                    <field name="is_damaged"/>
+                    <field name="damage_count" invisible="not is_damaged"/>
+                    <field name="min_stock_level"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_product_template_tree_inherit_kavod" model="ir.ui.view">
+        <field name="name">product.template.tree.inherit.kavod</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_tree_view"/>
+        <field name="arch" type="xml">
+           <xpath expr="//field[@name='name']" position="after">
+              <field name="book_edition" optional="show"/>
+              <field name="damage_count" sum="Total Damaged" decoration-danger="damage_count > 0" widget="badge"/>
+              <field name="min_stock_level" optional="hide"/>
+           </xpath>
+        </field>
+    </record>
+
+    <record id="view_product_template_search_inherit_kavod" model="ir.ui.view">
+        <field name="name">product.template.search.inherit.kavod</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_search_view"/>
+        <field name="arch" type="xml">
+           <xpath expr="//filter[@name='filter_to_sell']" position="before">
+              <filter string="Damaged Books" name="damaged_books" domain="[('is_damaged', '=', True)]"/>
+              <separator/>
+           </xpath>
+           <xpath expr="//group" position="inside">
+             <filter string="By Edition" name="group_by_edition" context="{'group_by':'book_edition'}"/>
+           </xpath>
+        </field>
+    </record>
+
+    <record id="action_kavod_book_inventory" model="ir.actions.act_window">
+        <field name="name">Book Inventory</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('is_book', '=', True)]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Manage your book editions and stock levels here.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_kavod_inventory_grid_root"
+              name="Kavod Inventory"
+              sequence="20"/>
+
+    <menuitem id="menu_kavod_book_stock"
+              name="Books Stock"
+              parent="menu_kavod_inventory_grid_root"
+              action="action_kavod_book_inventory"
+              sequence="10"/>
+
+    <menuitem id="menu_kavod_inventory_reporting"
+              name="Reporting"
+              parent="menu_kavod_inventory_grid_root"
+              sequence="30"/>
+
+    <menuitem id="menu_kavod_report_moves"
+              name="Stock Moves"
+              parent="menu_kavod_inventory_reporting"
+              action="stock.stock_move_action"
+              sequence="10"/>
+
+    <menuitem id="menu_kavod_inventory_config"
+              name="Configuration"
+              parent="menu_kavod_inventory_grid_root"
+              sequence="40"/>
+
+    <menuitem id="menu_kavod_config_categories"
+              name="Book Categories"
+              parent="menu_kavod_inventory_config"
+              action="product.product_category_action_form" 
+              sequence="10"/>
+</odoo>
+

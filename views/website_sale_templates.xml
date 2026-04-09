@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="kavod_shop_grid_card_restore" inherit_id="website_sale.products_item" priority="80">
+        <xpath expr="//form[@action='/shop/cart/update']" position="attributes">
+            <attribute name="class" add="kv-shop-card" separator=" "/>
+            <attribute name="class" add="oe_product_cart_has_description" separator=" "/>
+        </xpath>
+
+        <xpath expr="//div[hasclass('o_wsale_product_information_text')]" position="attributes">
+            <attribute name="class" add="d-flex flex-column gap-2" separator=" "/>
+        </xpath>
+
+        <xpath expr="//*[hasclass('o_wsale_products_item_title')]" position="after">
+            <div t-if="product.description_sale" class="kv-shop-card-description text-muted small" itemprop="description">
+                <t t-out="product.description_sale"/>
+            </div>
+        </xpath>
+
+        <xpath expr="//h6[hasclass('o_wsale_products_item_title')]/a[contains(@class, 'btn-danger')]" position="replace">
+            <div t-if="not product.website_published" class="kv-unpublished-badge-wrap">
+                <a t-att-href="product_href" role="button" class="kv-unpublished-badge" title="This product is unpublished.">
+                    Unpublished
+                </a>
+            </div>
+        </xpath>
+
+        <xpath expr="//div[hasclass('o_wsale_product_btn')]" position="replace">
+            <div class="o_wsale_product_btn d-flex gap-2 w-100">
+                <a t-att-href="product_href" class="btn kv-reserve-btn">
+                    Reserve Now
+                </a>
+            </div>
+        </xpath>
+    </template>
+</odoo>
